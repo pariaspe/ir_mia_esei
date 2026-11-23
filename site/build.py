@@ -28,13 +28,13 @@ OUT = ROOT / "_site"
 # (file in notebooks/, title, description)
 NOTEBOOKS = [
     ("s1_follow_line.py", "Session 1: Follow Line",
-     "Guided Follow Line exercise. Introduction to image processing from the camera sensor and to a P controller."),
+     "A guided Follow Line exercise: processing the camera image and steering the car with a P controller."),
     ("s2_architecture.py", "Session 2: Robot architectures",
      "Reactive, deliberative and hybrid architectures compared on a toy problem, finite state machines and the FSM template, and how to write the architecture proposal."),
     ("s3_implementation.py", "Session 3: From skeleton to robot",
      "Building and debugging the robot state by state, designing experiments, the final delivery and the 1:1 meetings."),
     ("s4_demos.py", "Session 4: Demos and final advice",
-     "Order and format of the live demos, what to do while waiting, and the final delivery checklist."),
+     "How the live demos work and their order, what to do while you wait, and the final delivery checklist."),
     # ("00_cv_demo.py", "OpenCV basics",
     #  "Colour spaces, blur, threshold and colour segmentation."),
     # ("00_pid_demo.py", "PID control",

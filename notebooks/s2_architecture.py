@@ -239,7 +239,7 @@ def _():
 
     * **Goal for today:** understand the three classic ways to organise a robot's
     "brain" (reactive, deliberative, hybrid), start designing the architecture
-    for your problem, and have the FSM template running on it.
+    for your exercise, and get the FSM template running on it.
 
     * **Goal for next week:** an **architecture proposal** and a **skeleton** of
     your solution that reads the sensors and moves the robot.
@@ -286,7 +286,7 @@ def _():
     image ──► error ──► W = -Kp · error
     ```
 
-    It is simple, fast and robust... but:
+    It is simple, fast and robust, but:
 
     * it has **no memory**: lap 10 is driven exactly like lap 1;
     * it has **no goal** beyond "stay on the line": it cannot decide to stop,
@@ -377,7 +377,7 @@ def _():
     * **Reactive**: each tick, step to the free neighbour that is closest to the goal.
     * **Deliberative**: plan the shortest path on the map once, then execute it blindly.
     * **Hybrid**: plan on the map, check the sensor before every move, and
-      **replan** when the path is blocked. The map is updated with what it sees.
+      **replan** when the path is blocked. It adds what it sees to the map.
 
     Then add a wall that is **not on the robot's map**.
     """)
@@ -501,8 +501,8 @@ def _():
     mo.md(r"""
     /// admonition | 🚀 Not all reactive robots are this naive
     Smarter reactive behaviours (wall following, the *Bug* algorithms) can
-    escape the cup. But they still don't build a map, so they cannot find the
-    *shortest* path, or remember anything for the next time.
+    escape the cup. They still don't build a map, though, so they can't find
+    the *shortest* path or remember anything for next time.
     ///
     """)
     return
@@ -513,8 +513,8 @@ def _():
     mo.md(r"""
     # Step 2 · Finite state machines
 
-    The hybrid robot above is a **finite state machine (FSM)**. An FSM is the
-    simplest way to build the **sequencer** of a hybrid architecture:
+    The hybrid robot above is a **finite state machine (FSM)**, the simplest way
+    to build the **sequencer** of a hybrid architecture:
 
     * **States**: what the robot is doing now. Each state runs one behaviour.
     * **Transitions**: when to change state, triggered by **events** computed
@@ -560,8 +560,7 @@ def _():
     mo.md(r"""
     ## The FSM in code
 
-    Each state is a **function** that acts and returns the **next state**;
-    the main loop just calls the current one (no giant `if / elif` chain):
+    Each state is a **function** that acts and returns the **next state**:
 
     ```python
     def plan(sensors):
@@ -620,11 +619,11 @@ def _():
     * **Print every transition.** The template already does it: the console
       tells you what the robot *thinks* it is doing.
     * **Use `time_in_state()`** for timeouts, so the robot never gets stuck in a state forever.
-    * **Draw the diagram first.** If you can't draw it, you can't code it.
+    * **Draw the diagram first.** Missing transitions are easier to spot on paper than in code.
     ///
 
-    🚀 FSMs grow messy with many states. If yours does, look up **hierarchical
-    FSMs** or **behaviour trees**, which are widely used in robotics and games.
+    🚀 FSMs get messy with many states. If yours does, look up **hierarchical
+    FSMs** or **behaviour trees**, both common in robotics and games.
     """)
     return
 
@@ -657,8 +656,8 @@ def _():
     mo.md(r"""
     # Step 4 · Design in pairs
 
-    Answer these questions, in this order. Your answers *are* the first draft
-    of your architecture:
+    Answer these questions in order. Together, the answers make the first
+    draft of your architecture:
 
     1. **Phases.** Which phases does the mission go through? Those are
        candidate **states**.
@@ -685,7 +684,7 @@ def _():
     mo.md(r"""
     ## Worked example: Follow Line with a pit stop
 
-    Variant of Session 1 exercise: *after 3 laps the car must take the pit lane (marked with a green line),
+    A variant of the Session 1 exercise: *after 3 laps the car must take the pit lane (marked with a green line),
     stop for 5 s and rejoin the race.*
     """)
     return
@@ -812,8 +811,8 @@ def _():
         * **moves** the robot;
         * has the **states of your FSM**, even if most of them are still empty.
 
-    The skeleton doesn't have to solve anything yet: it proves that you can
-    read the sensors and move the robot, so Session 3 can go to implementation.
+    The skeleton doesn't have to solve anything yet. It shows that you can
+    read the sensors and move the robot, so Session 3 can focus on implementation.
     """)
     return
 

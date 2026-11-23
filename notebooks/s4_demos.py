@@ -65,8 +65,8 @@ def _():
 
     **During the demo**
 
-    1. **~5 min · Run:** start the robot and let it run. Tell me what it is doing
-       while it does it; the console with the state transitions helps.
+    1. **~5 min · Run:** start the robot and tell me what it is doing as it
+       runs. Having the console with the state transitions on screen helps.
     2. **~5 min · Questions:** to **both** of you, about any part of the system.
     3. **~5 min · Advice:** what to fix, measure or explain before tomorrow.
     """)
@@ -120,8 +120,8 @@ def _():
        later change goes to a copy, and only replaces `final.py` if it is
        clearly better.
     2. **Record the video** with the frozen code, if you haven't yet.
-    3. **Run the experiments** you are missing: 5+ runs per condition, write
-       down the failures too.
+    3. **Run the experiments** you are missing: 5+ runs per condition, and
+       write down the failures too.
     4. **Write the report:** experiments, limitations and what you would change.
     5. After your demo: apply the advice you got, **if it is quick and safe**.
     """)
@@ -133,12 +133,12 @@ def _():
     mo.md(r"""
     # Final delivery checklist (18/12)
 
-    | | Item | Check |
-    |---|---|---|
-    | 💻 | **Code** | The `.py` you ran in the video, it runs as it is in Unibotics, parameters explained in comments |
-    | 📄 | **Report** (PDF) | Architecture as implemented (and changes since the proposal), design choices, experiments (runs, success rate, mean ± spread), limitations, who did what |
-    | 🎬 | **Video** (2-3 min) | Mission, architecture, the robot running start to end. The link works in a private window |
-    | 👥 | **Both names** | On the report, the code and the video |
+    | Item | Check |
+    |---|---|
+    | **Code** | The `.py` you ran in the video. It runs in Unibotics as it is, with the parameters explained in comments |
+    | **Report** (PDF) | Architecture as implemented (and changes since the proposal), design choices, experiments (runs, success rate, mean ± spread), limitations, who did what |
+    | **Video** (2-3 min) | Mission, architecture, the robot running from start to end. The link works in a private window |
+    | **Both names** | On the report, the code and the video |
     """)
     return
 
@@ -146,9 +146,9 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    /// admonition | Honest beats perfect
+    /// admonition | Show the failures
     A robot that completes part of the mission, with experiments that show
-    *where* and *why* it fails, is a good delivery. Don't hide the failures.
+    *where* and *why* it fails, is a good delivery.
     ///
 
     **Optional revision: 15/01.** Same deliverables, with the improvements.

@@ -213,14 +213,14 @@ def _():
     | 0:15 - 0:20 | **Step 1**: move the robot | A car that drives forward... and crashes |
     | 0:20 - 0:45 | **Step 2**: see the line | A mask of the red line and its centre in the image |
     | 0:45 - 1:10 | **Step 3**: close the loop (P controller) | **A first complete lap** |
-    | 1:10 - 1:20 | **Step 4**: speed vs. stability | An intuition of what limits your lap time |
+    | 1:10 - 1:20 | **Step 4**: speed vs. stability | A feel for what limits your lap time |
     | 1:20 - 1:30 | Homework and wrap-up | A plan to make your car faster |
 
-    /// admonition | Different backgrounds, same goal
-    You **don't need** to know control theory or be an expert programmer.
-    Every step comes with the full solution (hidden until you click on it).
-    Try first, then peek. If you code comfortably, look for the
-    🚀 boxes: they contain extra challenges.
+    /// admonition | No background needed
+    You don't need to know control theory or be an expert programmer.
+    Every step has its full solution, hidden until you click on it.
+    Try first, then peek. If you code comfortably, the 🚀 boxes have
+    extra challenges.
     ///
     """)
     return
@@ -232,20 +232,20 @@ def _():
     # The platform
 
     **RoboticsAcademy** (JdeRobot) is a collection of robotics exercises
-    running on a real robotics simulator (Gazebo + ROS 2) inside a Docker
-    container. **Unibotics** is the web front-end: you write Python in the
+    that run on a real robotics simulator (Gazebo + ROS 2) inside a Docker
+    container. **Unibotics** is its web front-end: you write Python in the
     browser, press ▶ and your code drives the simulated robot.
 
     1. Start the Docker container (you installed it before the session).
     2. Log in at Unibotics and open **Follow Line**.
     3. Pick the **Simple circuit** and press ▶ with the default code.
 
-    What you see on screen:
+    On screen you have:
 
     * **Code editor**: your program. It runs as a normal Python script.
     * **Simulator view**: the F1 car on the circuit (the "real world").
     * **Debug image** (WebGUI): whatever image *you* decide to show.
-    * **Console**: output of your `print()` calls and errors.
+    * **Console**: the output of your `print()` calls, and any errors.
     """)
     return
 
@@ -277,7 +277,7 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    ## The API: everything you need fits in a few lines
+    ## The API
 
     | Module | Call | What it does |
     |---|---|---|
@@ -287,7 +287,7 @@ def _():
     | `WebGUI` | `WebGUI.showImage(img)` | Shows any image in the debug window |
     | `Frequency` | `Frequency.tick(hz)` | Keeps the loop running at a fixed rate (default 50 Hz) |
 
-    Every robot program has the same shape: **sense → think → act**, repeated forever.
+    Every robot program has the same shape, **sense → think → act**, repeated forever.
     """)
     return
 
@@ -315,8 +315,8 @@ def _():
     ```
 
     This is a **reactive** controller: at every instant the action depends
-    **only on what the robot sees now**. No map, no plan, no memory of the past.
-    Remember this when we discuss its weak points at the end.
+    only on what the robot sees now. It has no map, no plan and no memory of
+    the past, which is where its weak points come from.
     """)
     return
 
@@ -360,7 +360,7 @@ def _():
     **open-loop** control. Why would it never work reliably?
     ///
 
-    We need to **close the loop**: look at the line, and correct.
+    To fix it we **close the loop**: look at the line and correct the steering.
     """)
     return
 
@@ -370,9 +370,9 @@ def _():
     mo.md(r"""
     # Step 2 · See the line
 
-    The idea (visual servoing): **keep the red line in the centre of the
-    image**. The reference of our controller is not a position in the world
-    but a pixel position.
+    The idea, called visual servoing, is to **keep the red line in the centre
+    of the image**. The controller's reference is a pixel position in the
+    image, rather than a position in the world.
     """)
     return
 
@@ -386,15 +386,15 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    Perception in four small operations:
+    Perception takes four small operations:
 
     1. **Convert to HSV.** Hue isolates "redness" much better than raw BGR values.
     2. **Threshold the colour** with `cv2.inRange` to get a black-and-white *mask*.
     3. **Keep a horizontal band** (Region Of Interest, ROI) instead of the whole image.
     4. **Compute the centroid** of the white pixels with `cv2.moments`.
 
-    Below, the same pipeline runs on a real camera frame from the simulator.
-    Play with the sliders.
+    Below, the same pipeline runs on a camera frame taken from the simulator.
+    Try the sliders.
     """)
     return
 
@@ -465,7 +465,7 @@ def _():
 
     Which rows of the image should we look at? **Near rows** (bottom) tell you
     where the line is *now*; **far rows** (towards the horizon) tell you where
-    it is *going*. Keep this in mind: it becomes important when you go fast.
+    it is *going*. The difference matters once you go fast.
     """)
     return
 
@@ -537,7 +537,7 @@ def _():
     Use `print(cx)` to check the values.
 
     /// warning | Common pitfalls
-    * `HAL.getImage()` returns **BGR**, not RGB → use `cv2.COLOR_BGR2HSV`.
+    * `HAL.getImage()` returns **BGR**, not RGB, so use `cv2.COLOR_BGR2HSV`.
     * If the mask is empty, `m["m00"]` is 0 and you divide by zero.
     * Image coordinates: `x` grows to the right, `y` grows **downwards**.
     ///
@@ -602,7 +602,7 @@ def _():
     \end{cases}
     $$
 
-    **Proportional (P) control**: turn proportionally to the error, *towards* the line.
+    **Proportional (P) control**: turn in proportion to the error, *towards* the line.
     Since positive `W` turns **left**, we need a minus sign:
 
     $$
@@ -644,8 +644,8 @@ def _(img_w, kp_img_slider, line_cx):
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    For the frame above (from steps 2.1-2.2), these are the error and the command
-    the car would send. Move the ROI in 2.2 and see how the error changes.
+    These are the error and the command the car would send for the frame in
+    steps 2.1-2.2. Move the ROI in 2.2 and watch the error change.
     """)
     return
 
@@ -656,11 +656,11 @@ def _():
     ## 3.1 Your turn: first lap
 
     **Task:** combine step 2 and the control law. Start **slow** (`V = 1`) with a
-    small `Kp`, and increase until you complete a lap.
+    small `Kp`, and raise them until you complete a lap.
 
     /// attention | If the car turns away from the line...
-    ...your sign is wrong. This is the most common bug in robotics: always check
-    sign conventions!
+    ...your sign is wrong. Sign errors are among the most common bugs in
+    robotics, so always check the conventions.
     ///
     """)
     return
@@ -669,15 +669,16 @@ def _():
 @app.cell(hide_code=True)
 def _():
     # Single source of truth: the same file students paste into Unibotics.
-    _code = read_bytes(mo.notebook_location().parent / "unibotics" / "follow_line_basic.py").decode()
+    _code = read_bytes(mo.notebook_location().parent /
+                       "unibotics" / "follow_line_basic.py").decode()
     mo.accordion(
         {
             "💡 Solution: a complete, simple Follow Line": mo.vstack(
                 [
                     mo.md(f"```python\n{_code}```"),
                     mo.md(r"""
-    `last_error` is the only "memory" in this controller. It is a tiny trick
-    to recover when the line goes out of view in a sharp curve.
+    `last_error` is the only "memory" in this controller. It helps the car
+    recover when the line goes out of view in a sharp curve.
     """),
                 ]
             )
@@ -690,7 +691,7 @@ def _():
 def _():
     mo.md(r"""
     /// admonition | ✅ Checkpoint
-    Before moving on, **everyone** should have a car that completes a lap of
+    Before moving on, everyone should have a car that completes a lap of
     the Simple circuit, however slowly. Help your neighbour!
     ///
     """)
@@ -702,15 +703,16 @@ def _():
     mo.md(r"""
     # Step 4 · Speed vs. stability
 
-    Tuning in Gazebo is slow: each trial takes a full lap. Below is a **toy 2D
-    simulator** running exactly the same control law. It is much simpler than
-    Gazebo, but it has the same ingredients that make real robots hard:
+    Tuning in Gazebo is slow, because each trial takes a full lap. Below is a
+    **toy 2D simulator** with the same control law. It is much simpler than
+    Gazebo, but it has three things that make real robots hard:
 
     * **Latency**: the image you process is already ~100 ms old.
     * **Inertia**: the car does not turn the instant you ask it to.
     * **Grip**: at high speed the tyres cannot follow a tight curve.
 
-    Numbers here **won't transfer** directly to Unibotics. The *intuition* will.
+    The numbers won't carry over to Unibotics, but what you learn about the
+    trade-offs will.
     """)
     return
 
@@ -789,10 +791,10 @@ def _():
     **Due before Session 2 (03/12)** · individual
 
     Starting from today's code, **minimise your lap time** on the Simple
-    circuit, without leaving the line. Then check that it still works on a
-    second circuit of your choice (no re-tuning allowed).
+    circuit without leaving the line. Then check that it still works, without
+    re-tuning, on a second circuit of your choice.
 
-    Ideas, roughly from easiest to hardest. You don't have to do all of them:
+    Some ideas, roughly from easiest to hardest (you don't have to do them all):
 
     | Level | Idea | Hint |
     |---|---|---|
@@ -813,15 +815,15 @@ def _():
 
     1. **Your code** (a single `.py` file).
     2. **Half a page** (PDF) with:
-        * your **control law**, written as an equation, and what each parameter does;
-        * your **best lap time**, and the circuit you used to check robustness;
-        * its **weak points**: when and why does it fail?
+        * your control law, written as an equation, and what each parameter does;
+        * your best lap time, and the circuit you used to check robustness;
+        * its weak points: when and why does it fail?
     3. **Pairs and exercise choice** for the second assignment: team up with
-       someone with a **different background** and send your **top 3** exercises.
+       someone from a different background and send your top 3 exercises.
 
     /// admonition | Question to think about (for the ½ page and for Session 2)
-    Your controller is purely **reactive**: it only uses the current image.
-    What could the car do better if it **remembered** the circuit after the
+    Your controller is purely reactive: it only uses the current image.
+    What could the car do better if it remembered the circuit after the
     first lap? What would that require?
     ///
     """)

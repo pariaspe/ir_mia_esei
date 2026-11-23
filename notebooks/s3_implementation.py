@@ -94,7 +94,7 @@ def _():
       on what you will deliver.
 
     * **Final delivery: 18/12**, the day after Session 4. Today is the last
-      full working session before it: use it well.
+      full working session before it.
 
     /// admonition | 1:1 meetings today
     I will meet **every pair for 10-15 minutes** while the rest keep working.
@@ -135,7 +135,7 @@ def _():
     Common issues worth checking in your own proposal:
 
     * **States that are actions, not phases.** "Turn left" is usually a
-      command inside a state, not a state. A state is a phase of the mission.
+      command inside a state. A state is a phase of the mission.
     * **Transitions you cannot compute.** "When the room is clean" sounds
       fine, but how does the robot *know*? Every event needs a formula from
       the sensors or the world model.
@@ -143,8 +143,8 @@ def _():
       world model does not have.
     * **No failure path.** What happens when the robot gets stuck, loses the
       target or the plan fails? Add a timeout (`time_in_state()`) at least.
-    * **Too ambitious.** A simple design that works beats a brilliant one that
-      doesn't. We will cut scope together in the 1:1 meetings.
+    * **Too ambitious.** Pick a design you can finish in 8 days. We will cut
+      scope together in the 1:1 meetings.
 
     You will get individual feedback on your proposal in the meeting.
     """)
@@ -181,7 +181,7 @@ def _():
     mo.md(r"""
     ## Debugging toolkit
 
-    Small additions to the template that save hours:
+    A few additions to the template that make debugging much faster:
 
     ```python
     DEBUG_STATE = None        # e.g. "TURN": start here to test one state alone
@@ -230,8 +230,7 @@ def _():
     Your report needs **experiments**, not a single video of a lucky run.
 
     Below, a toy robot drives down a corridor to the exit. Its sensors are noisy
-    and its wheels slip a little, so **every run is different**: just like in
-    Gazebo.
+    and its wheels slip a little, so **every run is different**, as in Gazebo.
 
     1. Start with **1 run** and try several speeds. Which speed would you pick?
     2. Now set **30 runs** and repeat. Still the same choice?
@@ -450,8 +449,7 @@ def _():
     | **Should** | Makes it reliable and complete. What a good grade needs | Rejoin the race; recover if the green line is lost |
     | **Could** | Extras if time allows | Speed up on straights and slow down in curves |
 
-    Finish every **must** before starting any **should**. A complete simple
-    robot is worth more than half of an ambitious one.
+    Finish every **must** before starting any **should**.
     """)
     return
 
@@ -474,8 +472,8 @@ def _():
     one* wrote, how you will test it, and what the riskiest part is.
 
     /// admonition | While you wait for your turn
-    Follow Step 1 (one state at a time). If you are stuck for more than 15
-    minutes, write the question down for the meeting and move on to another state.
+    Keep building one state at a time (Step 1). If you are stuck for more than
+    15 minutes, write the question down for the meeting and move on to another state.
     ///
     """)
     return
