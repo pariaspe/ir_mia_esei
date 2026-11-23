@@ -830,5 +830,11 @@ def _():
     return
 
 
+@app.cell
+def _():
+    mo.image(src="public/ir1-unibotics.png")
+    return
+
+
 if __name__ == "__main__":
     app.run()
