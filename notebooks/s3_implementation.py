@@ -353,7 +353,7 @@ def _():
 
     1. **Code**: the `.py` file(s) you run in Unibotics.
     2. **Report** (PDF, ~4-6 pages): architecture, design choices, experiments,
-       limitations, and what you would change.
+       limitations, what you would change, and your AI use.
     3. **Video** (2-3 min): the robot running, with a short explanation.
 
     /// admonition | Don't leave the video for the 18th
@@ -391,6 +391,10 @@ def _():
 
     ## 6. Contributions
     Who did what.
+
+    ## 7. AI use
+    Which AI tools you used and what each one did (code, debugging, text).
+    Write "None" if you didn't use any.
 
     Links: video, code.
     """

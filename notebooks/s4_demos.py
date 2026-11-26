@@ -136,7 +136,7 @@ def _():
     | Item | Check |
     |---|---|
     | **Code** | The `.py` you ran in the video. It runs in Unibotics as it is, with the parameters explained in comments |
-    | **Report** (PDF) | Architecture as implemented (and changes since the proposal), design choices, experiments (runs, success rate, mean ± spread), limitations, who did what |
+    | **Report** (PDF) | Architecture as implemented (and changes since the proposal), design choices, experiments (runs, success rate, mean ± spread), limitations, who did what, AI use |
     | **Video** (2-3 min) | Mission, architecture, the robot running from start to end. The link works in a private window |
     | **Both names** | On the report, the code and the video |
     """)

@@ -818,6 +818,7 @@ def _():
         * your control law, written as an equation, and what each parameter does;
         * your best lap time, and the circuit you used to check robustness;
         * its weak points: when and why does it fail?
+        * your AI use: which tools, and what they did.
     3. **Pairs and exercise choice** for the second assignment: team up with
        someone from a different background and send your top 3 exercises.
 
@@ -825,6 +826,33 @@ def _():
     Your controller is purely reactive: it only uses the current image.
     What could the car do better if it remembered the circuit after the
     first lap? What would that require?
+    ///
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    # AI policy
+
+    You can use AI tools (ChatGPT, Claude, Copilot, Cursor...) in every
+    assignment of this course, under four rules:
+
+    * **Say how you used it.** Each written deliverable ends with a short
+      *AI use* paragraph: which tool, and what it did (wrote the first version
+      of the image processing, found a bug, rewrote the report...).
+    * **Understand every line you submit.** You must be able to explain what
+      your code does and why, without an AI tool. In the live demo (Session 4)
+      I will ask both of you about any part of it.
+    * **Test what you claim.** Report only lap times, success rates and results
+      you got by running the robot, never numbers an AI tool produced or predicted.
+    * **Edit AI-written text.** Read and trim it before you submit: keep the
+      facts and drop the filler. The report describes *your* robot.
+
+    /// admonition | The person drives the tool
+    Use AI as much as you like, as long as the result is work you understand,
+    have tested and would sign your name to.
     ///
     """)
     return

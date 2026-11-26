@@ -751,6 +751,10 @@ def _():
 
     ## 7. Risks and plan
     What could fail, how you will recover, and what you will implement first.
+
+    ## 8. AI use
+    Which AI tools you used and what each one did. Write "None" if you didn't
+    use any.
     """
     mo.vstack(
         [
@@ -804,8 +808,8 @@ def _():
 
     1. **Architecture proposal** (PDF, 1-2 pages), following the template:
        a diagram of the layers or behaviours, the states and transitions, the
-       sensors used by each part, what goes in the world model, and why this
-       needs more than a reactive design.
+       sensors used by each part, what goes in the world model, why this
+       needs more than a reactive design, and your AI use.
     2. **Skeleton** (a single `.py` file) that runs without errors and:
         * reads **every sensor** your design needs;
         * **moves** the robot;
@@ -813,6 +817,23 @@ def _():
 
     The skeleton doesn't have to solve anything yet. It shows that you can
     read the sensors and move the robot, so Session 3 can focus on implementation.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    # Reminder: AI policy
+
+    AI tools are allowed, with the same rules as in Session 1:
+
+    * **Say how you used it:** an *AI use* paragraph at the end of the proposal
+      (which tool, and what it did).
+    * **Understand every line you submit:** both of you, without an AI tool.
+    * **Test what you claim:** only results you got by running the robot.
+    * **Edit AI-written text:** the proposal describes *your* design, not
+      architectures in general.
     """)
     return
 
