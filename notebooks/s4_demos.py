@@ -102,8 +102,14 @@ def _(n_pairs, slot):
         )
     )
     _table = "## Demo schedule\n\n| Pair | Time | Exercise |\n|---|---|---|\n" + _rows
+    _surveys = mo.callout(
+        mo.md("# While waiting\n\n## Please fill out the **course surveys**."),
+        kind="neutral",
+    )
     mo.hstack(
-        [mo.md(_table), mo.vstack([n_pairs, slot, _note], gap=1)],
+        [mo.md(_table), mo.vstack([mo.vstack([n_pairs, slot, _note], gap=1),
+                                   mo.vstack([_surveys])],
+                                  gap=15)],
         widths=[3, 2], align="start", gap=2,
     )
     return
