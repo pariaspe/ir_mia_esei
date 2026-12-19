@@ -14,3 +14,7 @@ __marimo__/
 
 # Pages
 _site/
+
+# Private: student names and grades
+docs/*_grades.md
+docs/interview_questions.md

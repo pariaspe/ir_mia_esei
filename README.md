@@ -46,3 +46,15 @@ python3 -m http.server --directory _site    # open http://localhost:8000
 ```
 To publish a new notebook, add it to `NOTEBOOKS` in `site/build.py`.
 A notebook with a slides layout gets two pages, one with the slides and one with the vertical notebook.
+
+## License
+© 2026 Pedro Arias. This repository uses two licenses:
+- **Code** (`unibotics/`, `site/`, the slides theme and the code in the notebooks): [MIT](LICENSE).
+- **Content** (the text, slides, templates and images in the notebooks and `docs/`): [CC BY 4.0](LICENSE-CONTENT).
+  You can reuse and adapt it if you give credit, for example: "Intelligent Robotics I: practical material, Pedro Arias (UVigo), CC BY 4.0".
+
+**Not covered by these licenses:** the Universidade de Vigo logo (`notebooks/public/uvigo_logo.png`, also embedded in `notebooks/theme/slides-theme.css`).
+It belongs to the university and comes from its [corporate identity page](https://www.uvigo.gal/es/universidad/comunicacion/identidad-corporativa).
+
+All other images are the author's own work. Two of them are captures of Unibotics / RoboticsAcademy (`ir1-unibotics.png`, `follow_line_camera.png`):
+the logo, exercise thumbnails and simulated scenes shown in them belong to their respective owners.
